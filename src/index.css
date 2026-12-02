@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --surface-canvas: #ffffff;
+  --surface-subtle: #f8fafc;
+  --surface-elevated: #ffffff;
+  --surface-muted: #f1f5f9;
+  --surface-accent-soft: #eff6ff;
+  --ink-primary: #020617;
+  --ink-secondary: #334155;
+  --ink-muted: #64748b;
+  --border-hairline: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --accent-primary: #1d4ed8;
+  --accent-primary-hover: #1e40af;
+  --accent-ink: #1d4ed8;
+  --accent-soft-border: #dbeafe;
+}
+
+.dark {
+  --surface-canvas: #0b1120;
+  --surface-subtle: #0f172a;
+  --surface-elevated: #111c33;
+  --surface-muted: #1e293b;
+  --surface-accent-soft: #172554;
+  --ink-primary: #f8fafc;
+  --ink-secondary: #cbd5e1;
+  --ink-muted: #94a3b8;
+  --border-hairline: #1e293b;
+  --border-strong: #334155;
+  --accent-primary: #2563eb;
+  --accent-primary-hover: #3b82f6;
+  --accent-ink: #60a5fa;
+  --accent-soft-border: #1e3a8a;
+}
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Lora", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: var(--surface-canvas);
+  --color-subtle: var(--surface-subtle);
+  --color-elevated: var(--surface-elevated);
+  --color-muted-surface: var(--surface-muted);
+  --color-accent-soft: var(--surface-accent-soft);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--border-hairline);
+  --color-line-strong: var(--border-strong);
+  --color-cobalt: var(--accent-primary);
+  --color-cobalt-hover: var(--accent-primary-hover);
+  --color-cobalt-ink: var(--accent-ink);
+  --color-cobalt-border: var(--accent-soft-border);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+@media print {
+  :root,
+  .dark {
+    --surface-canvas: #ffffff !important;
+    --surface-subtle: #f8fafc !important;
+    --surface-elevated: #ffffff !important;
+    --surface-muted: #f1f5f9 !important;
+    --surface-accent-soft: #eff6ff !important;
+    --ink-primary: #0f172a !important;
+    --ink-secondary: #334155 !important;
+    --ink-muted: #64748b !important;
+    --border-hairline: #e2e8f0 !important;
+    --border-strong: #cbd5e1 !important;
+    --accent-primary: #1d4ed8 !important;
+    --accent-ink: #1d4ed8 !important;
+    --accent-soft-border: #dbeafe !important;
+  }
+
+  header,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  section {
+    break-inside: avoid-page;
+    padding-top: 1.5rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+
+  .print-break-before {
+    break-before: page;
+  }
+}
